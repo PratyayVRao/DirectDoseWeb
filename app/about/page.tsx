@@ -86,7 +86,7 @@ export default function AboutPage() {
         </ul>
 
         <h3 className="text-xl font-semibold mt-8 mb-3 text-[#006c67]">Proven Demand & Growing Community</h3>
-        <p className="mb-4 text-[#006c67]">Even before launch, DirectDose is already making an impact:</p>
+        <p className="mb-4 text-[#006c67]">DirectDose is already making an impact:</p>
         <ul className="list-disc pl-6 mb-6 space-y-2 text-[#006c67]">
           <li>
             <strong>Proven Demand:</strong> thousands of beta inquiries and hundreds of positive testimonials from early
@@ -113,7 +113,7 @@ export default function AboutPage() {
 
         <h3 className="text-xl font-semibold mt-8 mb-3 text-[#006c67]">Coming Soon</h3>
         <p className="mb-6 text-[#006c67]">
-          Our app is still in development, but keep your eyes out for it in the App Store! It's coming soon. Sign up to
+          Keep an eye out for the DirectDose app coming soon! Sign up to
           be the first to know when we launch.
         </p>
 
