@@ -2,25 +2,12 @@
 
 import { useState, useEffect, useRef } from "react"
 import Link from "next/link"
+import Script from "next/script"
 
 import { createClient } from "@/utils/supabase/client"
 import { Dialog } from "@headlessui/react"
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en">
-      <head>
-        <Script
-          src="https://widget.incitefulmed.com/incitefulmed-widget.js"
-          data-partner-id="direct-dose"
-          async
-          strategy="afterInteractive"
-        />
-      </head>
-      <body>{children}</body>
-    </html>
-  )
-}
+
 
 const encouragingMessages = [
   "Sweet calculations ahead!",
@@ -76,6 +63,7 @@ const roles = [
 
 const explanationRequiredRoles = ["Partnerships Lead", "Chapter Head", "Chapter Founder", "Event/Workshop Coordinator"]
 const allFieldsRequired = true
+
 
 
 export default function HomePage() {
@@ -257,6 +245,12 @@ Message: ${message}`
               </button>
             </div>
           </div>
+          <Script
+  src="https://widget.incitefulmed.com/incitefulmed-widget.js"
+  data-partner-id="direct-dose"
+  async
+  strategy="afterInteractive"
+/>
         </section>
 
         <Dialog open={isModalOpen} onClose={() => setIsModalOpen(false)} className="relative z-50">
@@ -371,6 +365,57 @@ Message: ${message}`
         </Dialog>
       </div>
    
+
+
+        {/* Partnerships Section */}
+<section className="bg-gradient-to-br from-teal-50 to-emerald-50 py-16 px-8 overflow-hidden">
+  <div className="max-w-7xl mx-auto">
+    {/* Section Title */}
+    <h2 className="text-4xl font-bold text-center mb-12">Partnerships & Sponsorships</h2>
+
+    {/* Scrolling Carousel */}
+    <div className="flex gap-8 animate-marquee">
+      {[
+        { name: "T1International", img: "/images/T1IntLogo.png" },
+        { name: "FlittingHummingbird", img: "/images/FlittingHummingbirdLogo.png" },
+        { name: "ChronicallyMe", img: "/images/CMLogo.png" },
+        { name: "IncitefulMed", img: "/images/IncitefulMedLogo.png" },
+        { name: "New Trier Student Activities", img: "/images/NTLogo.png" },
+      ].concat([
+        { name: "T1International", img: "/images/T1IntLogo.png" },
+        { name: "FlittingHummingbird", img: "/images/FlittingHummingbirdLogo.png" },
+        { name: "ChronicallyMe", img: "/images/CMLogo.png" },
+        { name: "IncitefulMed", img: "/images/IncitefulMedLogo.png" },
+        { name: "New Trier Student Activities", img: "/images/NTLogo.png" },
+      ]).map((partner, i) => (
+        <div
+          key={i}
+          className="bg-white shadow-md rounded-xl p-6 flex flex-col items-center text-center w-64 flex-shrink-0"
+        >
+          <img
+            src={partner.img}
+            alt={`${partner.name} Logo`}
+            className="w-full h-32 mb-4 object-contain"
+          />
+          <h4 className="text-xl font-semibold">{partner.name}</h4>
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <style jsx>{`
+    @keyframes marquee {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .animate-marquee {
+      display: flex;
+      gap: 2rem;
+      width: max-content;
+      animation: marquee 20s linear infinite;
+    }
+  `}</style>
+</section>
 
 
 
